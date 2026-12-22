@@ -1,8 +1,9 @@
 /**
- * Mail-Dienst für das Kontaktformular.
+ * Mail-Dienst für das Kontaktformular und das Support-Formular.
  *
  * Kleiner HTTP-Dienst ohne Abhängigkeiten (Node 18+). Er nimmt POST /api/kontakt entgegen,
- * prüft die Eingaben und versendet die Anfrage über die Mailgun-API an MAIL_TO.
+ * prüft die Eingaben und versendet die Anfrage über die Mailgun-API an MAIL_TO,
+ * Problemmeldungen (Feld formular = "support") an SUPPORT_MAIL_TO.
  * Läuft auf dem Server hinter nginx (siehe server/README.md) und hört nur auf 127.0.0.1.
  *
  * Konfiguration über Umgebungsvariablen (auf dem Server in /etc/apprologic-kontakt.env):
@@ -10,6 +11,7 @@
  *   MAILGUN_DOMAIN     Versand-Domain in Mailgun, z. B. service-pacemaker.com (Pflicht)
  *   MAILGUN_REGION     "eu" (Standard) oder "us"
  *   MAIL_TO            Empfänger, Standard info@apprologic.de
+ *   SUPPORT_MAIL_TO    Empfänger des Support-Formulars, Standard support@apprologic.de
  *   MAIL_FROM          Absender, Standard "ApproLogic Kontaktformular <kontaktformular@MAILGUN_DOMAIN>"
  *   ALLOWED_ORIGINS    Erlaubte Herkunft(en), kommagetrennt, Standard https://www.apprologic.de,https://apprologic.de
  *   PORT / HOST        Standard 3001 / 127.0.0.1
@@ -25,6 +27,7 @@ const DOMAIN = env.MAILGUN_DOMAIN ?? "";
 // MAILGUN_API_BASE nur für Tests (z. B. gegen einen lokalen Mock), sonst aus der Region abgeleitet
 const API_BASE = env.MAILGUN_API_BASE ?? (env.MAILGUN_REGION === "us" ? "https://api.mailgun.net" : "https://api.eu.mailgun.net");
 const MAIL_TO = env.MAIL_TO ?? "info@apprologic.de";
+const SUPPORT_MAIL_TO = env.SUPPORT_MAIL_TO ?? "support@apprologic.de";
 const MAIL_FROM = env.MAIL_FROM ?? `ApproLogic Kontaktformular <kontaktformular@${DOMAIN}>`;
 const ALLOWED_ORIGINS = (env.ALLOWED_ORIGINS ?? "https://www.apprologic.de,https://apprologic.de").split(",").map((s) => s.trim()).filter(Boolean);
 const PORT = Number(env.PORT ?? 3001);
@@ -64,6 +67,7 @@ function validate(body) {
   if (!Number.isFinite(age) || age < MIN_FILL_MS || age > MAX_FORM_AGE_MS) return { spam: true };
 
   const data = {
+    support: body.formular === "support",
     name: oneLine(body.name),
     unternehmen: oneLine(body.unternehmen),
     email: oneLine(body.email),
@@ -77,38 +81,41 @@ function validate(body) {
   }
   if (!data.name) return { error: "Bitte geben Sie Ihren Namen an." };
   if (!EMAIL.test(data.email)) return { error: "Bitte geben Sie eine gültige E-Mail-Adresse an." };
+  if (data.support && !data.anliegen) return { error: "Bitte wählen Sie das betroffene Produkt aus." };
+  if (data.support && !data.nachricht) return { error: "Bitte beschreiben Sie das Problem." };
   return { data };
 }
 
 async function sendMail(d) {
+  const to = d.support ? SUPPORT_MAIL_TO : MAIL_TO;
   const lines = [
     `Name:          ${d.name}`,
     `Unternehmen:   ${d.unternehmen || "–"}`,
     `E-Mail:        ${d.email}`,
     `Telefon:       ${d.telefon || "–"}`,
-    `Anliegen:      ${d.anliegen || "–"}`,
+    `${d.support ? "Produkt: " : "Anliegen:"}      ${d.anliegen || "–"}`,
     "",
-    "Nachricht:",
+    d.support ? "Problembeschreibung:" : "Nachricht:",
     d.nachricht || "–",
     "",
     "—",
-    "Gesendet über das Kontaktformular auf apprologic.de. Antworten gehen direkt an den Absender.",
+    `Gesendet über das ${d.support ? "Support-Formular" : "Kontaktformular"} auf apprologic.de. Antworten gehen direkt an den Absender.`,
   ];
   const form = new URLSearchParams({
     from: MAIL_FROM,
-    to: MAIL_TO,
-    subject: `Kontaktanfrage: ${d.anliegen || "Allgemein"} – ${d.name}${d.unternehmen ? ` (${d.unternehmen})` : ""}`,
+    to,
+    subject: `${d.support ? "Supportanfrage" : "Kontaktanfrage"}: ${d.anliegen || "Allgemein"} – ${d.name}${d.unternehmen ? ` (${d.unternehmen})` : ""}`,
     text: lines.join("\n"),
     "h:Reply-To": `"${d.name.replace(/["\\<>]/g, "")}" <${d.email}>`,
   });
   // Kein Öffnungs- oder Klick-Tracking für Formularmails, unabhängig von der Einstellung der Domain
   form.set("o:tracking", "no");
   // Tag zum Filtern im Mailgun-Log (die Domain wird auch für andere Mails genutzt)
-  form.set("o:tag", "kontaktformular");
+  form.set("o:tag", d.support ? "supportformular" : "kontaktformular");
   if (env.MAILGUN_TEST_MODE === "1") form.set("o:testmode", "yes");
 
   if (DRY_RUN) {
-    console.log("[DRY_RUN] Mail an %s: %s", MAIL_TO, form.get("subject"));
+    console.log("[DRY_RUN] Mail an %s: %s", to, form.get("subject"));
     return;
   }
   const res = await fetch(`${API_BASE}/v3/${DOMAIN}/messages`, {
@@ -169,5 +176,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`Kontaktformular-Dienst auf http://${HOST}:${PORT}/api/kontakt (Mailgun ${DRY_RUN ? "DRY_RUN" : API_BASE}, an ${MAIL_TO})`);
+  console.log(`Kontaktformular-Dienst auf http://${HOST}:${PORT}/api/kontakt (Mailgun ${DRY_RUN ? "DRY_RUN" : API_BASE}, an ${MAIL_TO}, Support an ${SUPPORT_MAIL_TO})`);
 });

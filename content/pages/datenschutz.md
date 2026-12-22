@@ -3,6 +3,7 @@ title: "Datenschutzerklärung"
 description: "Datenschutzerklärung der ApproLogic GmbH für diese Webseite."
 lead: "Der Schutz Ihrer persönlichen Daten ist uns wichtig. Hier erfahren Sie, welche Daten beim Besuch dieser Webseite verarbeitet werden, zu welchem Zweck und welche Rechte Sie haben."
 section: "unternehmen"
+layout: "text"
 breadcrumbs: [{ label: "Datenschutzerklärung", href: "" }]
 ---
 

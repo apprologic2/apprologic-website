@@ -36,7 +36,7 @@ import Video from "./Video";
  * Beschreibung des Videos
  * ```
  *
- * ```form             Kontaktformular
+ * ```form             Kontaktformular; mit der Zeile "support" das Formular für Problemmeldungen
  * ```
  */
 
@@ -57,7 +57,7 @@ function Tiles({ src }: { src: string }) {
           <>
             <b>{title}</b>
             {text}
-            {link && <span className="more">{link[2]} →</span>}
+            {link && <span className="more">{link[2]}</span>}
           </>
         );
         return link ? (
@@ -127,13 +127,57 @@ function Cta({ src }: { src: string }) {
   );
 }
 
+/**
+ * Teilt den Text an jeder Überschrift 2. Ordnung ("## …") in Abschnitte.
+ * Jeder Abschnitt wird ein eigenes Band über die volle Seitenbreite (.band in globals.css),
+ * die Bänder wechseln zwischen weißer und getönter Fläche. Zeilen in Code-Fences zählen nicht.
+ */
+function splitSections(md: string): string[] {
+  const sections: string[] = [];
+  let current: string[] = [];
+  let inFence = false;
+  const flush = () => {
+    if (current.some((l) => l.trim())) sections.push(current.join("\n"));
+    current = [];
+  };
+  for (const line of md.split(/\r?\n/)) {
+    if (line.startsWith("```")) inFence = !inFence;
+    if (!inFence && line.startsWith("## ")) flush();
+    current.push(line);
+  }
+  flush();
+  return sections;
+}
+
 export default function Markdown({ children }: { children: string }) {
+  return (
+    <>
+      {splitSections(children).map((section, i) => (
+        <section key={i} className="band">
+          <div className="wrap">
+            <Section>{section}</Section>
+          </div>
+        </section>
+      ))}
+    </>
+  );
+}
+
+function Section({ children }: { children: string }) {
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}
       components={{
         a: ({ href, children }) =>
           href?.startsWith("/") ? <Link href={href}>{children}</Link> : <a href={href}>{children}</a>,
+        // Absätze, die nur aus Links bestehen ("Alle Funktionen →"), und reine Fußnoten (*…*) werden mittig gesetzt
+        p: ({ node, children }) => {
+          const kids = node?.children ?? [];
+          const only = (tag: string) =>
+            kids.some((c) => c.type === "element") &&
+            kids.every((c) => (c.type === "element" && c.tagName === tag) || (c.type === "text" && /^[\s·]*$/.test(c.value)));
+          return <p className={only("a") ? "links" : only("em") ? "note" : undefined}>{children}</p>;
+        },
         table: ({ children }) => <div className="tw"><table>{children}</table></div>,
         code: ({ className, children }) => {
           const lang = className?.replace("language-", "");
@@ -143,7 +187,7 @@ export default function Markdown({ children }: { children: string }) {
           if (lang === "cta") return <Cta src={src} />;
           if (lang === "image") return <Image src={src} />;
           if (lang === "video") return <VideoBlock src={src} />;
-          if (lang === "form") return <ContactForm />;
+          if (lang === "form") return <ContactForm kind={src.trim() === "support" ? "support" : "demo"} />;
           return <code className={className}>{children}</code>;
         },
         // Code-Fences nicht in <pre> einpacken, damit die Blöcke oben frei stehen

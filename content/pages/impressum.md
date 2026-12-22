@@ -3,6 +3,7 @@ title: "Impressum"
 description: "Impressum der ApproLogic GmbH, Frankfurt am Main."
 lead: "Rechtliche Hinweise gemäß § 5 Digitale-Dienste-Gesetz (DDG)"
 section: "unternehmen"
+layout: "text"
 breadcrumbs: [{ label: "Impressum", href: "" }]
 ---
 

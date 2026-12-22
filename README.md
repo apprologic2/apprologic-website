@@ -11,6 +11,8 @@ Next.js-Projekt für die neue ApproLogic-Webseite. Alle Texte liegen als Markdow
 | Titel, Einleitung, Brotkrumen, Vor/Zurück | Frontmatter oben in der jeweiligen `.md`-Datei |
 | Hauptnavigation, Untermenüs, Fußzeile | `content/site.ts` |
 | Adresse, Telefon, E-Mail, CTA-Beschriftung | `content/site.ts` (`site`) |
+| Support-Hotline, Support-E-Mail, Produkte im Support-Formular | `content/site.ts` (`support`) |
+| Hinweisleiste auf der Startseite (`null` = aus) | `content/site.ts` (`homeNotice`) |
 
 ### Frontmatter einer Seite
 
@@ -23,6 +25,8 @@ lead: "Einleitungstext unter der Überschrift"       # optional, dient auch als 
 description: "Eigene Meta-Beschreibung"             # empfohlen, höchstens ca. 160 Zeichen
 section: "funktionen"                                # markiert den aktiven Hauptmenüpunkt
 heroImage: { src: "/bilder/ki-assistent.svg", alt: "Bildbeschreibung" }   # optional: Bild rechts neben der Überschrift
+supportBox: true                                                         # optional: Kontaktbox mit Support-Hotline neben der Überschrift (Daten: support in content/site.ts)
+layout: "text"                                                           # optional: reine Textseite (Impressum, Datenschutz) ohne Flächenwechsel
 breadcrumbs: [{ label: "Funktionen", href: "/funktionen/" }, { label: "Wartung", href: "" }]
 prev: { label: "Serviceanfragen", href: "/funktionen/serviceanfragen/" }   # optional
 next: { label: "Ersatzteile", href: "/funktionen/ersatzteile/" }           # optional
@@ -67,6 +71,10 @@ Beschreibung des Videos             (für Screenreader; die Datei lädt erst bei
 
 ```form
 ```
+
+```form
+support                            (Formular für Problemmeldungen statt der Demo-Anfrage)
+```
 ````
 
 ## Entwickeln und bauen
@@ -75,6 +83,7 @@ Beschreibung des Videos             (für Screenreader; die Datei lädt erst bei
 npm install
 npm run dev      # http://localhost:3000
 npm run build    # statischer Export nach ./out
+npm.cmd run dev  
 ```
 
 Der Inhalt von `out/` wird auf den Webserver kopiert. Interne Links enden mit `/` (`trailingSlash`), damit die Ordnerstruktur ohne Rewrites funktioniert.

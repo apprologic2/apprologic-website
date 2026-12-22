@@ -23,13 +23,11 @@ export default function NotFound() {
             </div>
           </div>
         </section>
-        <div className="wrap body">
-          <div className="next">
-            <div className="btns">
-              {notFoundPage.links.map((l, i) => (
-                <Link key={l.href} className={`btn${i === 0 ? " primary" : ""}`} href={l.href}>{l.label}</Link>
-              ))}
-            </div>
+        <div className="wrap">
+          <div className="btns notfound-links">
+            {notFoundPage.links.map((l, i) => (
+              <Link key={l.href} className={`btn${i === 0 ? " primary" : ""}`} href={l.href}>{l.label}</Link>
+            ))}
           </div>
         </div>
       </main>

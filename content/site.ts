@@ -22,6 +22,29 @@ export const site = {
   productDescription: "After-Sales-Plattform und Kundenportal für den Maschinenbau: Dokumentation mit KI-Assistent, Serviceanfragen mit Ticketsystem, Wartung, Ersatzteile, IoT-Integration und Reporting rund um jede installierte Maschine.",
 };
 
+// Support für die BOSS-Produkte der Dimetis GmbH: Kontaktbox (Frontmatter supportBox) und Formular (```form support) auf /unternehmen/dimetis-support/
+export const support = {
+  label: "Support-Hotline",
+  phone: "+49 69 90435820",
+  email: "support@apprologic.de", // nur Anzeige; den Empfänger der Formular-Mails legt SUPPORT_MAIL_TO in server/kontaktformular.mjs fest
+  form: {
+    productLabel: "Betroffenes Produkt",
+    productPlaceholder: "Bitte wählen",
+    products: ["BOSS Schedule", "BOSS Media Exchange"],
+    messageLabel: "Problembeschreibung",
+    submit: "Problem melden",
+    success: "Vielen Dank. Ihre Meldung ist bei uns eingegangen, wir melden uns bei Ihnen.",
+  },
+};
+
+// Hinweisleiste auf der Startseite, direkt unter der Kopfzeile. Zum Abschalten auf null setzen.
+export const homeNotice: { title: string; text: string; href: string; linkLabel: string } | null = {
+  title: "BOSS Schedule und BOSS Media Exchange:",
+  text: "Wartung ab 01.01.2027 exklusiv durch ApproLogic",
+  href: "/unternehmen/dimetis-support/",
+  linkLabel: "Zum Support",
+};
+
 // Fehlerseite (404), wenn eine Adresse nicht existiert
 export const notFoundPage = {
   title: "Diese Seite gibt es nicht.",
@@ -74,6 +97,7 @@ export const navigation: NavSection[] = [
     children: [
       { slug: "unternehmen/ueber-uns", label: "Über ApproLogic" },
       { slug: "kontakt", label: "Kontakt" },
+      { slug: "unternehmen/dimetis-support", label: "Dimetis Support" },
     ],
   },
 ];
@@ -82,6 +106,6 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
   { title: "Produkt", links: [{ slug: "produkt", label: "So funktioniert es" }, { slug: "funktionen", label: "Funktionen" }, { slug: "fuer-wen", label: "Für wen" }] },
   { title: "Funktionen", links: navigation[1].children! },
   { title: "Integration", links: navigation[3].children! },
-  { title: "Unternehmen", links: [{ slug: "unternehmen/ueber-uns", label: "Über ApproLogic" }, { slug: "kontakt", label: "Kontakt" }] },
+  { title: "Unternehmen", links: [{ slug: "unternehmen/ueber-uns", label: "Über ApproLogic" }, { slug: "kontakt", label: "Kontakt" }, { slug: "unternehmen/dimetis-support", label: "Dimetis Support" }] },
   { title: "Rechtliches", links: [{ slug: "impressum", label: "Impressum" }, { slug: "datenschutz", label: "Datenschutzerklärung" }] },
 ];
