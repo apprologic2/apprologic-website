@@ -1,6 +1,6 @@
 # Mail-Dienst für das Kontaktformular
 
-Die Webseite ist statisch. Damit das Kontaktformular Mails versenden kann, läuft auf dem Server ein kleiner Node-Dienst ([kontaktformular.mjs](kontaktformular.mjs)). Er nimmt die Anfragen unter `/api/kontakt` entgegen, prüft sie und versendet sie über Mailgun an `info@apprologic.de`. Der Mailgun-Schlüssel bleibt dabei auf dem Server und ist im Browser nicht sichtbar.
+Die Webseite ist statisch. Damit das Kontaktformular Mails versenden kann, läuft auf dem Server ein kleiner Node-Dienst ([kontaktformular.mjs](kontaktformular.mjs)). Er nimmt die Anfragen unter `/api/kontakt` entgegen, prüft sie und versendet sie über Mailgun an `info@apprologic.de` (`MAIL_TO`). Problemmeldungen vom Formular auf `/unternehmen/dimetis-support/` gehen an `support@apprologic.de` (`SUPPORT_MAIL_TO`). Der Mailgun-Schlüssel bleibt dabei auf dem Server und ist im Browser nicht sichtbar.
 
 - Keine Abhängigkeiten, benötigt Node.js 18 oder neuer
 - Spamschutz ohne Captcha und ohne Cookies: unsichtbares Fallenfeld, Mindest-Ausfüllzeit von 3 Sekunden, höchstens 5 Anfragen je IP-Adresse in 10 Minuten

@@ -17,6 +17,8 @@ export type PageMeta = {
   lead?: string;          // Einleitungstext unter der Überschrift
   section?: string;       // Hauptbereich (für aktive Navigation), z. B. "funktionen"
   heroImage?: { src: string; alt: string }; // Bild rechts neben der Überschrift, z. B. /bilder/ki-assistent.svg
+  supportBox?: boolean;   // Kontaktbox mit Support-Hotline rechts neben der Überschrift (Daten: support in content/site.ts)
+  layout?: "text";        // reine Textseite (Impressum, Datenschutz): ruhige Lesespalte ohne Flächenwechsel
   breadcrumbs?: { label: string; href: string }[];
   prev?: { label: string; href: string };
   next?: { label: string; href: string };
