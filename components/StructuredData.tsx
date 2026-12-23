@@ -14,7 +14,6 @@ export default function StructuredData({ slug, meta }: { slug: string; meta: Pag
     name: site.address[0],
     url: abs("/"),
     logo: abs(site.logoPng),
-    email: site.email,
     telephone: site.phone,
     foundingDate: site.foundingYear,
     address: {

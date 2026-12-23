@@ -4,6 +4,9 @@ import Link from "next/link";
 import ContactForm from "./ContactForm";
 import Zoomable from "./Zoomable";
 import Video from "./Video";
+import MailLink from "./MailLink";
+import YouTrackForm from "./YouTrackForm";
+import { support } from "@/content/site";
 
 /**
  * Rendert den Markdown-Text einer Seite.
@@ -34,6 +37,9 @@ import Video from "./Video";
  * ```video            Video: erste Zeile Pfad zur MP4 (in public/), optional dahinter
  * /video/datei.mp4 /video/datei.jpg   das Vorschaubild. Danach die Beschreibung (für Screenreader).
  * Beschreibung des Videos
+ * ```
+ *
+ * ```youtrack         YouTrack-Online-Formular „Problem melden“ (Einstellungen: youtrackForm in content/site.ts)
  * ```
  *
  * ```form             Kontaktformular; mit der Zeile "support" das Formular für Problemmeldungen
@@ -168,8 +174,11 @@ function Section({ children }: { children: string }) {
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}
       components={{
+        // mailto-Links laufen über MailLink, damit die Adresse nicht im Klartext im HTML steht
         a: ({ href, children }) =>
-          href?.startsWith("/") ? <Link href={href}>{children}</Link> : <a href={href}>{children}</a>,
+          href?.startsWith("/") ? <Link href={href}>{children}</Link>
+          : href?.startsWith("mailto:") ? <MailLink email={href.slice(7)} />
+          : <a href={href}>{children}</a>,
         // Absätze, die nur aus Links bestehen ("Alle Funktionen →"), und reine Fußnoten (*…*) werden mittig gesetzt
         p: ({ node, children }) => {
           const kids = node?.children ?? [];
@@ -187,6 +196,7 @@ function Section({ children }: { children: string }) {
           if (lang === "cta") return <Cta src={src} />;
           if (lang === "image") return <Image src={src} />;
           if (lang === "video") return <VideoBlock src={src} />;
+          if (lang === "youtrack") return <YouTrackForm mail={<MailLink email={support.email} />} />;
           if (lang === "form") return <ContactForm kind={src.trim() === "support" ? "support" : "demo"} />;
           return <code className={className}>{children}</code>;
         },

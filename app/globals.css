@@ -391,6 +391,26 @@ form.demo input:focus, form.demo select:focus, form.demo textarea:focus {
 /* Fallenfeld gegen Spam: aus dem sichtbaren Bereich geschoben (nicht display:none, das erkennen Bots) */
 form.demo .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
+/* YouTrack-Online-Formular (components/YouTrackForm.tsx): volle Breite, Höhe ergibt sich aus dem Formular */
+.yt-form { margin-top: 36px; margin-bottom: 36px; }
+.yt-box { width: 100%; max-width: 100%; overflow-x: hidden; }
+.yt-box iframe { display: block; width: 100% !important; max-width: 100%; border: 0; }
+/* YouTrack begrenzt das Formular auf 434px; hier auf die Breite des Inhaltsbereichs aufziehen.
+   Die Klassennamen von YouTrack ändern sich mit jeder Version, deshalb nur Element-Selektoren. */
+.yt-box form { max-width: none !important; width: 100% !important; box-sizing: border-box; }
+/* Dankesseite nach dem Absenden: ebenfalls volle Breite, Inhalt mittig.
+   Einzige Stelle mit Klassenname von YouTrack (Präfix, die Endung nach "__" ändert sich mit Versionen). */
+.yt-box [class*="confirmation__"] {
+  max-width: none !important; width: 100% !important; box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.yt-box.ready { padding: clamp(8px, 2vw, 28px); border-radius: var(--radius); background: var(--card); }
+.yt-consent { padding: clamp(24px, 4vw, 44px); border-radius: var(--radius); background: var(--card); text-align: center; }
+.yt-consent > p:first-child { max-width: 56ch; margin: 0 auto 22px; color: var(--muted); }
+.yt-fallback { margin: 18px 0 0; font-size: 15px; color: var(--muted); }
+.ok.error .yt-fallback { margin-top: 6px; color: inherit; }
+.yt-status { color: var(--muted); text-align: center; }
+
 /* ---------- Fußzeile ---------- */
 .site-footer {
   background: var(--bg); border-top: 1px solid var(--line); color: var(--muted);

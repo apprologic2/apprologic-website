@@ -26,7 +26,7 @@ export const site = {
 export const support = {
   label: "Support-Hotline",
   phone: "+49 69 90435820",
-  email: "support@apprologic.de", // nur Anzeige; den Empfänger der Formular-Mails legt SUPPORT_MAIL_TO in server/kontaktformular.mjs fest
+  email: "boss-support@apprologic.de", // nur Anzeige; den Empfänger der Formular-Mails legt SUPPORT_MAIL_TO in server/kontaktformular.mjs fest
   form: {
     productLabel: "Betroffenes Produkt",
     productPlaceholder: "Bitte wählen",
@@ -109,3 +109,26 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
   { title: "Unternehmen", links: [{ slug: "unternehmen/ueber-uns", label: "Über ApproLogic" }, { slug: "kontakt", label: "Kontakt" }, { slug: "unternehmen/dimetis-support", label: "Dimetis Support" }] },
   { title: "Rechtliches", links: [{ slug: "impressum", label: "Impressum" }, { slug: "datenschutz", label: "Datenschutzerklärung" }] },
 ];
+
+// Ersatz für das @ in E-Mail-Adressen, bis der Browser den Link zusammensetzt (Schutz vor Adress-Sammlern, siehe components/MailLink.tsx)
+export const mailAt = " [at] ";
+
+// YouTrack-Online-Formular „Problem melden“ (Projekt BOSS Support), Block ```youtrack in Markdown.
+// Das Formular selbst (Felder, Überschrift, Einleitung, Dankesseite) wird in YouTrack gepflegt.
+export const youtrackForm = {
+  id: "b9a26ea9-2c7b-4075-90c6-69722ee037e5",
+  url: "https://apprologic.myjetbrains.com/youtrack",
+  theme: "light",
+  lang: "de",
+  // true: Formular lädt erst nach Klick auf den Button (Einwilligung, Zwei-Klick-Lösung).
+  // false: Formular lädt sofort beim Aufruf der Seite.
+  consent: true,
+  consentText: "Das Formular wird von YouTrack (JetBrains) bereitgestellt und nutzt Google reCAPTCHA. Erst wenn Sie es laden, werden Daten an diese Dienste übertragen. Mehr dazu in der",
+  privacyLabel: "Datenschutzerklärung",
+  privacyHref: "/datenschutz/",
+  consentButton: "Formular laden",
+  loading: "Formular wird geladen …",
+  error: "Das Formular konnte nicht geladen werden.",
+  fallback: "Sie können das Formular auch direkt öffnen oder uns schreiben:",
+  directLink: "Formular in neuem Fenster öffnen",
+};
