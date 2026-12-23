@@ -5,6 +5,7 @@ import { getAllSlugs, getPage } from "@/lib/content";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Markdown from "@/components/Markdown";
+import MailLink from "@/components/MailLink";
 import StructuredData from "@/components/StructuredData";
 import { homeNotice, site, support } from "@/content/site";
 import { siteTitle } from "../layout";
@@ -84,7 +85,7 @@ export default async function Page({ params }: Props) {
               <address className="support-box">
                 <b>{support.label}</b>
                 <a className="phone" href={`tel:${support.phone.replace(/\s/g, "")}`}>{support.phone}</a>
-                <a href={`mailto:${support.email}`}>{support.email}</a>
+                <MailLink email={support.email} />
               </address>
             )}
           </div>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { footerColumns, site } from "@/content/site";
 import Logo from "./Logo";
+import MailLink from "./MailLink";
 
 export default function Footer() {
   return (
@@ -12,7 +13,7 @@ export default function Footer() {
             <address>
               {site.address.map((line) => <span key={line}>{line}</span>)}
               <a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a>
-              <a href={`mailto:${site.email}`}>{site.email}</a>
+              <MailLink email={site.email} />
             </address>
           </div>
           {footerColumns.map((col) => (

@@ -11,7 +11,7 @@
  *   MAILGUN_DOMAIN     Versand-Domain in Mailgun, z. B. service-pacemaker.com (Pflicht)
  *   MAILGUN_REGION     "eu" (Standard) oder "us"
  *   MAIL_TO            Empfänger, Standard info@apprologic.de
- *   SUPPORT_MAIL_TO    Empfänger des Support-Formulars, Standard support@apprologic.de
+ *   SUPPORT_MAIL_TO    Empfänger des Support-Formulars, Standard boss-support@apprologic.de
  *   MAIL_FROM          Absender, Standard "ApproLogic Kontaktformular <kontaktformular@MAILGUN_DOMAIN>"
  *   ALLOWED_ORIGINS    Erlaubte Herkunft(en), kommagetrennt, Standard https://www.apprologic.de,https://apprologic.de
  *   PORT / HOST        Standard 3001 / 127.0.0.1
@@ -27,7 +27,7 @@ const DOMAIN = env.MAILGUN_DOMAIN ?? "";
 // MAILGUN_API_BASE nur für Tests (z. B. gegen einen lokalen Mock), sonst aus der Region abgeleitet
 const API_BASE = env.MAILGUN_API_BASE ?? (env.MAILGUN_REGION === "us" ? "https://api.mailgun.net" : "https://api.eu.mailgun.net");
 const MAIL_TO = env.MAIL_TO ?? "info@apprologic.de";
-const SUPPORT_MAIL_TO = env.SUPPORT_MAIL_TO ?? "support@apprologic.de";
+const SUPPORT_MAIL_TO = env.SUPPORT_MAIL_TO ?? "boss-support@apprologic.de";
 const MAIL_FROM = env.MAIL_FROM ?? `ApproLogic Kontaktformular <kontaktformular@${DOMAIN}>`;
 const ALLOWED_ORIGINS = (env.ALLOWED_ORIGINS ?? "https://www.apprologic.de,https://apprologic.de").split(",").map((s) => s.trim()).filter(Boolean);
 const PORT = Number(env.PORT ?? 3001);

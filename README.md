@@ -35,7 +35,7 @@ next: { label: "Ersatzteile", href: "/funktionen/ersatzteile/" }           # opt
 
 ### Eigene Blöcke im Markdown
 
-Neben normalem Markdown (Überschriften `##`, Listen, Tabellen, Links) gibt es fünf Blöcke als Code-Fences:
+Neben normalem Markdown (Überschriften `##`, Listen, Tabellen, Links) gibt es diese Blöcke als Code-Fences:
 
 ````markdown
 ```tiles
@@ -75,7 +75,25 @@ Beschreibung des Videos             (für Screenreader; die Datei lädt erst bei
 ```form
 support                            (Formular für Problemmeldungen statt der Demo-Anfrage)
 ```
+
+```youtrack
+```                                (YouTrack-Online-Formular „Problem melden“, siehe unten)
 ````
+
+### YouTrack-Formular „Problem melden“
+
+Auf `/unternehmen/dimetis-support/` steht das Online-Formular des YouTrack-Helpdesk-Projekts BOSS Support (BS). YouTrack legt daraus ein Ticket an, mit dem Anfragenden als Meldendem, und schickt ihm die Eingangsbestätigung. Felder, Überschrift, Einleitung und Dankesseite werden in YouTrack gepflegt, nicht hier.
+
+- Einstellungen in `youtrackForm` in `content/site.ts`: Formular-ID, YouTrack-Adresse und die Texte auf der Webseite.
+- `consent: true` (Zwei-Klick-Lösung): Das Formular lädt erst nach Klick auf „Formular laden“. Vorher besteht keine Verbindung zu JetBrains oder Google. Mit `false` lädt es sofort.
+- Beim Laden werden kontaktiert: `apprologic.myjetbrains.com` (YouTrack Cloud), `www.recaptcha.net`, `www.gstatic.com`, `fonts.gstatic.com` (Google reCAPTCHA). Diese Domains braucht eine spätere Content Security Policy und die Datenschutzerklärung.
+- In YouTrack freigegebene Domains: `apprologic.de`, `www.apprologic.de`, `localhost:3000`. Andere Ports oder Vorschau-Domains funktionieren nicht.
+- YouTrack begrenzt Formular und Dankesseite auf 434 px; `app/globals.css` zieht beide auf volle Breite. Die Regel für die Dankesseite hängt am Klassen-Präfix `confirmation__` von YouTrack.
+- Testmeldungen erzeugen echte Tickets und E-Mails. Als Absender nie `boss-support@apprologic.de` verwenden (Mailschleife).
+
+### E-Mail-Adressen
+
+E-Mail-Adressen erscheinen auf der Seite über `components/MailLink.tsx`: Im HTML steht nur `name [at] domain` ohne Link, erst der Browser setzt Adresse und `mailto:`-Link zusammen (Schutz vor Adress-Sammlern). `mailto:`-Links und bloße Adressen in Markdown laufen automatisch darüber. Die strukturierten Daten enthalten deshalb keine E-Mail-Adresse.
 
 ## Entwickeln und bauen
 

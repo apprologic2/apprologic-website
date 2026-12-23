@@ -9,10 +9,5 @@ supportBox: true
 breadcrumbs: [{ label: "Unternehmen", href: "/unternehmen/" }, { label: "Dimetis Support", href: "" }]
 ---
 
-## Problem melden
-
-Beschreiben Sie uns, was nicht funktioniert. Wir melden uns bei Ihnen.
-
-```form
-support
+```youtrack
 ```
