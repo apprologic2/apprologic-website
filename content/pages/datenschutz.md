@@ -50,13 +50,13 @@ Diese Daten sind technisch erforderlich, um die Webseite anzuzeigen und ihre Sta
 
 Diese Webseite nutzt aus Sicherheitsgründen eine SSL- bzw. TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie an „https://“ und dem Schloss-Symbol in der Adresszeile Ihres Browsers. Daten, die Sie an uns übermitteln, können so nicht von Dritten mitgelesen werden.
 
-## 5. Keine Cookies, kein Tracking
+## 5. Cookies und Tracking
 
-Diese Webseite setzt keine Cookies und verwendet keine Analyse- oder Tracking-Werkzeuge. Es werden keine Nutzungsprofile erstellt.
+Diese Webseite selbst setzt keine Cookies und verwendet keine Analyse- oder Tracking-Werkzeuge. Es werden keine Nutzungsprofile erstellt. Nur wenn Sie das Formular für Problemmeldungen laden, kann Google reCAPTCHA Cookies setzen (siehe Abschnitt 8).
 
 ## 6. Schriftarten
 
-Die auf dieser Webseite verwendeten Schriftarten sind lokal auf unserem Server eingebunden. Beim Aufruf der Seite wird keine Verbindung zu Servern Dritter, etwa von Google, hergestellt.
+Die auf dieser Webseite verwendeten Schriftarten sind lokal auf unserem Server eingebunden. Beim Aufruf der Seite wird dafür keine Verbindung zu Servern Dritter, etwa von Google, hergestellt.
 
 ## 7. Kontaktformular
 
@@ -70,11 +70,25 @@ Zum Schutz vor Missbrauch prüfen wir beim Absenden, ob das Formular von einem M
 
 Ihre Angaben verbleiben bei uns, bis Sie uns zur Löschung auffordern, Ihre Einwilligung widerrufen oder der Zweck entfällt, etwa nach abgeschlossener Bearbeitung Ihrer Anfrage. Gesetzliche Aufbewahrungsfristen bleiben unberührt.
 
-## 8. Kontakt per E-Mail oder Telefon
+## 8. Formular für Problemmeldungen (YouTrack und Google reCAPTCHA)
+
+Auf der Seite „Dimetis Support“ können Sie Probleme mit BOSS Schedule und BOSS Media Exchange über ein Formular melden. Das Formular stammt aus unserem Ticketsystem YouTrack, das die JetBrains s.r.o., Na Hřebenech II 1718/10, 140 00 Prag, Tschechien, als Cloud-Dienst für uns betreibt. Es wird erst geladen, wenn Sie auf „Formular laden“ klicken. Vorher wird keine Verbindung zu JetBrains oder Google hergestellt.
+
+Wir verarbeiten Ihre Angaben (Name, E-Mail-Adresse, optional Unternehmen und Telefonnummer, betroffenes Produkt, Betreff, Beschreibung und angehängte Dateien), um Ihre Meldung als Ticket zu bearbeiten. Sie erhalten eine Eingangsbestätigung sowie unsere Antworten per E-Mail; Ihre Antworten darauf werden dem Ticket zugeordnet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit die Meldung einen Wartungs- oder Supportvertrag betrifft, andernfalls Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt in der Bearbeitung der an uns gerichteten Meldungen.
+
+JetBrains verarbeitet die Daten in unserem Auftrag. Mit JetBrains besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO. Soweit JetBrains Unterauftragsverarbeiter außerhalb der Europäischen Union einsetzt, stützt sich eine Übermittlung auf die EU-Standardvertragsklauseln (Art. 46 DSGVO).
+
+Zum Schutz vor automatisierten Meldungen nutzt das Formular Google reCAPTCHA der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. reCAPTCHA prüft anhand von Merkmalen wie IP-Adresse, Browser- und Geräteinformationen und Ihrem Verhalten auf der Seite, ob das Formular von einem Menschen ausgefüllt wird, und kann dafür Cookies setzen. Dabei können Daten an die Google LLC in den USA übermittelt werden. Google ist nach dem EU-US Data Privacy Framework zertifiziert. Weitere Informationen: [policies.google.com/privacy](https://policies.google.com/privacy).
+
+Rechtsgrundlage für das Laden des Formulars und von reCAPTCHA ist Ihre Einwilligung durch den Klick auf „Formular laden“ (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Die Einwilligung gilt nur für den jeweiligen Seitenaufruf; laden Sie das Formular nicht, werden keine Daten an JetBrains oder Google übertragen.
+
+Ihre Meldung verbleibt im Ticketsystem, bis sie abgeschlossen ist und keine gesetzlichen Aufbewahrungspflichten mehr bestehen oder Sie uns zur Löschung auffordern. Statt des Formulars können Sie uns auch über die Support-Hotline oder per E-Mail erreichen; E-Mails an die Support-Adresse bearbeiten wir ebenfalls in YouTrack.
+
+## 9. Kontakt per E-Mail oder Telefon
 
 Wenn Sie uns per E-Mail oder Telefon kontaktieren, verarbeiten wir Ihre Angaben einschließlich der Kontaktdaten zur Bearbeitung Ihres Anliegens. Rechtsgrundlagen und Speicherdauer entsprechen denen beim Kontaktformular. Eine Weitergabe an Dritte erfolgt nicht ohne Ihre Einwilligung.
 
-## 9. Ihre Rechte
+## 10. Ihre Rechte
 
 Sie haben im Rahmen der gesetzlichen Bestimmungen jederzeit das Recht auf
 
@@ -90,16 +104,16 @@ Sie haben im Rahmen der gesetzlichen Bestimmungen jederzeit das Recht auf
 
 Für die Ausübung Ihrer Rechte genügt eine formlose Nachricht an die oben genannten Kontaktdaten.
 
-## 10. Beschwerderecht bei einer Aufsichtsbehörde
+## 11. Beschwerderecht bei einer Aufsichtsbehörde
 
 Unbeschadet anderer Rechtsbehelfe haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, wenn Sie der Ansicht sind, dass die Verarbeitung Ihrer Daten gegen die DSGVO verstößt. Zuständig für uns ist der Hessische Beauftragte für Datenschutz und Informationsfreiheit in Wiesbaden ([datenschutz.hessen.de](https://datenschutz.hessen.de)).
 
-## 11. Automatisierte Entscheidungen
+## 12. Automatisierte Entscheidungen
 
 Eine automatisierte Entscheidungsfindung einschließlich Profiling nach Art. 22 DSGVO findet nicht statt.
 
-## 12. Aktualität dieser Datenschutzerklärung
+## 13. Aktualität dieser Datenschutzerklärung
 
 Wir passen diese Datenschutzerklärung an, sobald sich die Webseite oder die rechtlichen Vorgaben ändern. Es gilt die jeweils hier veröffentlichte Fassung.
 
-Stand: September 2026
+Stand: Dezember 2026
