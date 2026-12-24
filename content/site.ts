@@ -123,12 +123,15 @@ export const youtrackForm = {
   // true: Formular lädt erst nach Klick auf den Button (Einwilligung, Zwei-Klick-Lösung).
   // false: Formular lädt sofort beim Aufruf der Seite.
   consent: true,
+  // Karte, die vor dem Laden zeigt, dass hier ein Formular wartet. previewFields sind nur angedeutet (nicht ausfüllbar).
+  title: "Problem melden",
+  intro: "Beschreiben Sie Ihr Anliegen zu BOSS Schedule oder BOSS Media Exchange. Ihre Meldung landet direkt in unserem Support-Team, und Sie erhalten eine Bestätigung per E-Mail.",
+  previewFields: ["Name", "E-Mail-Adresse", "Betreff", "Beschreibung des Problems"],
   consentText: "Das Formular wird von YouTrack (JetBrains) bereitgestellt und nutzt Google reCAPTCHA. Erst wenn Sie es laden, werden Daten an diese Dienste übertragen. Mehr dazu in der",
   privacyLabel: "Datenschutzerklärung",
   privacyHref: "/datenschutz/",
   consentButton: "Formular laden",
   loading: "Formular wird geladen …",
   error: "Das Formular konnte nicht geladen werden.",
-  fallback: "Sie können das Formular auch direkt öffnen oder uns schreiben:",
-  directLink: "Formular in neuem Fenster öffnen",
+  fallback: "Sie können uns auch schreiben:",
 };

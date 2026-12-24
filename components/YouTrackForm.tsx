@@ -13,8 +13,10 @@ import { youtrackForm as yt } from "@/content/site";
  * sodass das Formular bei der Rückkehr genau einmal neu entsteht.
  *
  * Mit yt.consent = true (content/site.ts) lädt das Formular erst nach einem Klick,
- * vorher wird keine Verbindung zu YouTrack oder Google aufgebaut.
- * Ohne JavaScript oder wenn das Script nicht lädt, stehen direkter Link und E-Mail-Adresse da.
+ * vorher wird keine Verbindung zu YouTrack oder Google aufgebaut. Bis dahin zeigt eine Karte
+ * Überschrift, Einleitung und angedeutete Felder, damit das Formular als solches erkennbar ist.
+ * Ohne JavaScript oder wenn das Script nicht lädt, steht die E-Mail-Adresse da.
+ * Einen Link, der das Formular extern bei YouTrack öffnet, gibt es bewusst nicht.
  */
 export default function YouTrackForm({ mail }: { mail: React.ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
@@ -37,11 +39,9 @@ export default function YouTrackForm({ mail }: { mail: React.ReactNode }) {
     return () => { s.onload = s.onerror = null; el.replaceChildren(); };
   }, [load]);
 
-  const formUrl = `${yt.url}/form/${yt.id}`;
   const fallback = (
     <p className="yt-fallback">
-      {yt.fallback}{" "}
-      <a href={formUrl} target="_blank" rel="noopener">{yt.directLink}</a> · {mail}
+      {yt.fallback} {mail}
     </p>
   );
 
@@ -49,8 +49,29 @@ export default function YouTrackForm({ mail }: { mail: React.ReactNode }) {
     <div className="yt-form">
       {!load && (
         <div className="yt-consent">
-          <p>{yt.consentText} <Link href={yt.privacyHref}>{yt.privacyLabel}</Link>.</p>
-          <button type="button" className="btn primary" onClick={() => setLoad(true)}>{yt.consentButton}</button>
+          <div className="yt-head">
+            <span className="yt-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M4 5h16v11H8l-4 4z" /><path d="M8 9.5h8M8 12.5h5" />
+              </svg>
+            </span>
+            <h2>{yt.title}</h2>
+            <p>{yt.intro}</p>
+          </div>
+          {/* Angedeutete Formularfelder, damit sofort erkennbar ist, was nach dem Laden erscheint */}
+          <div className="yt-preview">
+            <div className="yt-fields" aria-hidden="true">
+              {yt.previewFields.map((f, i) => (
+                <div key={f} className={i < 2 ? "yt-field" : i === yt.previewFields.length - 1 ? "yt-field wide text" : "yt-field wide"}>
+                  <span>{f}</span><i />
+                </div>
+              ))}
+            </div>
+            <div className="yt-load">
+              <button type="button" className="btn primary" onClick={() => setLoad(true)}>{yt.consentButton}</button>
+            </div>
+          </div>
+          <p className="yt-note">{yt.consentText} <Link href={yt.privacyHref}>{yt.privacyLabel}</Link>.</p>
           {fallback}
         </div>
       )}
