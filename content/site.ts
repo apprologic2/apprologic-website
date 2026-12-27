@@ -30,6 +30,8 @@ export const site = {
   address: ["ApproLogic GmbH", "Ostparkstraße 11", "60314 Frankfurt am Main"],
   phone: "+49 69 90435820",
   email: "info@apprologic.de",
+  // Titel der Startseite (höchstens ca. 60 Zeichen, damit Google ihn nicht abschneidet); andere Seiten: seoTitle + " | ApproLogic"
+  homeTitle: "Service Pacemaker: After-Sales-Plattform für Maschinenbauer",
   url: "https://www.apprologic.de", // Adresse der Webseite ohne Schrägstrich am Ende; für Sitemap, robots.txt und Canonical-Links
   // Vorschaubild beim Teilen (LinkedIn, Teams, WhatsApp …), 1200 × 630, Vorlage in assets/vorschau.svg
   shareImage: { src: "/vorschau.png", alt: "Service Pacemaker – die After-Sales-Plattform für den Maschinenbau" },
