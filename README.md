@@ -13,6 +13,7 @@ Next.js-Projekt für die neue ApproLogic-Webseite. Alle Texte liegen als Markdow
 | Adresse, Telefon, E-Mail, CTA-Beschriftung | `content/site.ts` (`site`) |
 | Support-Hotline, Support-E-Mail, Produkte im Support-Formular | `content/site.ts` (`support`) |
 | Hinweisleiste auf der Startseite (`null` = aus) | `content/site.ts` (`homeNotice`) |
+| Paridoc: Abschnitt am Ende der Startseite, Eintrag im Menü „Unternehmen“ und in der Fußzeile (Texte, Link; `null` = aus) | `content/site.ts` (`paridoc`), Logo in `public/bilder/paridoc-logo.svg` |
 
 ### Frontmatter einer Seite
 

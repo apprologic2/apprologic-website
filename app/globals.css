@@ -33,6 +33,12 @@
   --pill: 980px;
   --shadow-md: 0 8px 30px rgba(15, 58, 83, .10);
   --shadow-lg: 0 24px 60px rgba(15, 58, 83, .18);
+  /* Farben von Paridoc (paridoc.de), nur für den Absprung dorthin */
+  --pari-bg: #f7f4ee;
+  --pari-line: #e6e0d4;
+  --pari-ink: #1c2b24;
+  --pari-text: #4b5650;
+  --pari-green: #315b4b;
   --head: var(--font-sans), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --sans: var(--head);
   --header-h: 56px;
@@ -137,6 +143,17 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoratio
 }
 .mobile-nav a.sub { min-height: 44px; font-size: 16px; font-weight: 400; letter-spacing: -.011em; color: var(--text); }
 .mobile-nav a.cta { justify-content: center; min-height: 50px; margin-top: 28px; font-size: 17px; letter-spacing: -.011em; color: #fff; }
+
+/* Absprung zu Paridoc im Menü „Unternehmen“ (components/Paridoc.tsx) */
+.drop-title { margin: 8px 14px 4px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12.5px; line-height: 1.35; color: #636b70; }
+.drop a.drop-product { display: flex; align-items: center; gap: 14px; padding: 12px 14px; background: var(--pari-bg); color: var(--pari-ink); }
+.drop a.drop-product:hover { background: var(--pari-line); }
+.drop a.drop-product small { color: var(--pari-text); }
+.drop-product > svg { flex: none; width: 29px; height: 28px; }
+.ext { display: inline-block; width: .72em; height: .72em; margin-left: .25em; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* nur für Screenreader */
+.mobile-nav a.product { flex-wrap: wrap; align-content: center; padding: 8px 0; font-weight: 600; color: var(--pari-green); }
+.mobile-nav a.product small { flex-basis: 100%; font-size: 14px; font-weight: 400; color: var(--text); }
 
 /* Hinweisleiste auf der Startseite (homeNotice in content/site.ts) */
 .notice { background: var(--green-soft); color: var(--ink); font-size: 15px; line-height: 1.45; }
@@ -437,6 +454,43 @@ form.demo .hp { position: absolute; left: -10000px; width: 1px; height: 1px; ove
 .ok.error .yt-fallback { margin-top: 6px; color: inherit; }
 .yt-status { color: var(--muted); text-align: center; }
 
+/* ---------- Paridoc-Abschnitt am Ende der Startseite (components/Paridoc.tsx) ---------- */
+/* Bewusst in den Farben und der Überschriftenschrift von Paridoc: eigenes Thema, kein Teil des Service Pacemaker */
+.paridoc { padding: clamp(56px, 7vw, 88px) 0; background: var(--pari-bg); border-top: 1px solid var(--pari-line); color: var(--pari-text); }
+.paridoc .wrap { display: grid; grid-template-columns: minmax(0, 540px) minmax(0, 400px); justify-content: space-between; align-items: center; gap: 56px clamp(40px, 6vw, 72px); }
+.pari-eyebrow { margin-bottom: 28px; font-size: 15px; font-weight: 500; }
+.pari-brand { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-bottom: 28px; font-size: 15px; }
+.pari-brand img { display: block; width: auto; height: 38px; }
+.paridoc h2 {
+  margin-bottom: 18px; text-align: left; color: var(--pari-ink);
+  font-family: var(--font-paridoc), Charter, Cambria, Georgia, serif; font-size: clamp(30px, 3.6vw, 40px); line-height: 1.15; font-weight: 600; letter-spacing: -.012em;
+}
+.pari-text { margin-bottom: 32px; font-size: 18px; }
+.pari-btn {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 6px;
+  background: var(--pari-green); color: #fff; font-weight: 600; transition: background .2s;
+}
+.pari-btn:hover { background: #28473b; color: #fff; text-decoration: none; }
+.paridoc :focus-visible { outline-color: var(--pari-green); }
+.pari-graphic { display: flex; align-items: center; }
+.pari-graphic i { display: block; font-style: normal; }
+.pari-pdf { flex: 0 0 44%; display: grid; gap: 9px; padding: 20px 18px 26px; background: #fff; border: 1px solid #ddd6c8; border-radius: 4px; }
+.pari-pdf b { font-size: 12px; font-weight: 600; color: #6d6a61; }
+.pari-pdf i { height: 4px; background: #e4dfd4; }
+.pari-pdf i.head { width: 70%; height: 7px; background: #cfcabd; }
+.pari-pdf i.pic { height: 58px; background: #ece8de; }
+.pari-pdf i.short { width: 70%; }
+.pari-html { flex: 1; display: grid; gap: 14px; margin: 56px 0 0 -18px; padding: 20px 20px 24px; border-radius: 8px; background: var(--pari-green); color: #fff; font-size: 14px; line-height: 1.4; }
+.pari-html b { font-size: 12px; font-weight: 600; color: #b9dccb; }
+.pari-html i { height: 9px; margin-top: 6px; border-radius: 5px; background: #82c2a6; }
+.pari-html span:nth-of-type(2) i { width: 76%; }
+.pari-html span:nth-of-type(3) i { height: 22px; border-radius: 0; background: repeating-linear-gradient(90deg, transparent 0 calc((100% - 8px) / 3), var(--pari-green) 0 calc((100% - 8px) / 3 + 4px)), linear-gradient(#82c2a6 0 9px, transparent 9px 13px, #4f7d6b 13px); }
+.pari-html span:nth-of-type(4) i { width: 88%; background: #d98a66; }
+@media (max-width: 860px) {
+  .paridoc .wrap { grid-template-columns: minmax(0, 1fr); }
+  .pari-graphic { max-width: 400px; }
+}
+
 /* ---------- Fußzeile ---------- */
 .site-footer {
   background: var(--bg); border-top: 1px solid var(--line); color: var(--muted);
@@ -448,6 +502,7 @@ form.demo .hp { position: absolute; left: -10000px; width: 1px; height: 1px; ove
 .site-footer address { font-style: normal; display: flex; flex-direction: column; }
 .site-footer b { display: block; margin-bottom: 10px; font-weight: 600; color: var(--ink); }
 .site-footer a { display: block; padding: 5px 0; color: var(--text); }
+.site-footer b.more { margin-top: 22px; }
 .site-footer a:hover { color: var(--blue); }
 .site-footer a.logo { display: flex; padding: 0; }
 .legal { margin: 40px 0 0; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12.5px; }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { footerColumns, site } from "@/content/site";
 import Logo from "./Logo";
 import MailLink from "./MailLink";
+import { ExternalIcon } from "./Paridoc";
 
 export default function Footer() {
   return (
@@ -22,6 +23,12 @@ export default function Footer() {
               {col.links.map((l) => (
                 <Link key={l.slug} href={`/${l.slug}/`}>{l.label}</Link>
               ))}
+              {col.product && (
+                <>
+                  <b className="more">{col.product.footerTitle}</b>
+                  <a href={col.product.href} target="_blank" rel="noopener">{col.product.name} <ExternalIcon label={col.product.newTab} /></a>
+                </>
+              )}
             </div>
           ))}
         </div>
