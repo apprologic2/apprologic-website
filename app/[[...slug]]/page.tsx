@@ -7,7 +7,8 @@ import Footer from "@/components/Footer";
 import Markdown from "@/components/Markdown";
 import MailLink from "@/components/MailLink";
 import StructuredData from "@/components/StructuredData";
-import { homeNotice, site, support } from "@/content/site";
+import ParidocSection from "@/components/Paridoc";
+import { homeNotice, paridoc, site, support } from "@/content/site";
 import { siteTitle } from "../layout";
 
 type Props = { params: Promise<{ slug?: string[] }> };
@@ -94,6 +95,7 @@ export default async function Page({ params }: Props) {
         <div className="body">
           <Markdown>{body}</Markdown>
         </div>
+        {page.slug === "index" && paridoc && <ParidocSection product={paridoc} />}
         {(meta.prev || meta.next) && (
           <nav className="wrap pager" aria-label="Seitennavigation">
             {meta.prev ? <Link className="prev" href={meta.prev.href}>{meta.prev.label}</Link> : <span />}

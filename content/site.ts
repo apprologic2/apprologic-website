@@ -4,7 +4,24 @@
  * (Unterseiten liegen in Unterordnern, z. B. content/pages/funktionen/dokumentation-ki.md).
  */
 export type NavItem = { slug: string; label: string; description?: string };
-export type NavSection = { slug: string; label: string; children?: NavItem[] };
+export type NavSection = { slug: string; label: string; children?: NavItem[]; product?: PartnerProduct | null };
+
+/** Weiteres Produkt mit eigener Webseite (Absprung nach außen, öffnet in neuem Tab) */
+export type PartnerProduct = {
+  name: string;
+  href: string;
+  logo: { src: string; width: number; height: number };
+  poweredBy: string;
+  menuTitle: string;       // Zwischenüberschrift im Menü
+  footerTitle: string;     // Überschrift in der Fußzeile
+  menuDescription: string; // Kurzbeschreibung im Menü
+  eyebrow: string;
+  title: string;
+  text: string;
+  linkLabel: string;
+  newTab: string;          // Hinweis für Screenreader am Absprung
+  graphic: { before: string; after: string; parts: string[] }; // Beschriftung der Grafik auf der Startseite
+};
 
 export const site = {
   name: "ApproLogic",
@@ -43,6 +60,24 @@ export const homeNotice: { title: string; text: string; href: string; linkLabel:
   text: "Wartung ab 01.01.2027 exklusiv durch ApproLogic",
   href: "/unternehmen/dimetis-support/",
   linkLabel: "Zum Support",
+};
+
+// Paridoc: eigenes Thema neben dem Service Pacemaker, mit eigener Webseite. Erscheint als Abschnitt am Ende der Startseite,
+// im Menü „Unternehmen“ und in der Fußzeile. Zum Abschalten auf null setzen (alle drei Stellen verschwinden).
+export const paridoc: PartnerProduct | null = {
+  name: "Paridoc",
+  href: "https://paridoc.de/de/",
+  logo: { src: "/bilder/paridoc-logo.svg", width: 408, height: 86 },
+  poweredBy: "powered by ApproLogic",
+  menuTitle: "Weiteres Produkt",
+  footerTitle: "Weiteres Produkt",
+  menuDescription: "Barrierefreie PDFs für Ihre Website",
+  eyebrow: "Ein weiteres Produkt von ApproLogic",
+  title: "Jedes PDF auf Ihrer Website, für alle lesbar.",
+  text: "Paridoc macht aus den PDFs auf Ihrer Website barrierefreies HTML nach WCAG 2.2 AA, für Screenreader, Zoom und jedes Gerät. Eine Zeile Code genügt: Ihre Dokumente und Links bleiben, wie sie sind. Für öffentliche Stellen und Unternehmen, für die EU-Recht Barrierefreiheit vorschreibt. In Deutschland exklusiv bei ApproLogic.",
+  linkLabel: "Zur Paridoc-Webseite",
+  newTab: "(öffnet in neuem Tab)",
+  graphic: { before: "PDF", after: "Barrierefreies HTML", parts: ["Überschrift", "Lesereihenfolge", "Tabelle", "Bildbeschreibung"] },
 };
 
 // Fehlerseite (404), wenn eine Adresse nicht existiert
@@ -99,14 +134,15 @@ export const navigation: NavSection[] = [
       { slug: "kontakt", label: "Kontakt" },
       { slug: "unternehmen/dimetis-support", label: "Dimetis Support" },
     ],
+    product: paridoc,
   },
 ];
 
-export const footerColumns: { title: string; links: NavItem[] }[] = [
+export const footerColumns: { title: string; links: NavItem[]; product?: PartnerProduct | null }[] = [
   { title: "Produkt", links: [{ slug: "produkt", label: "So funktioniert es" }, { slug: "funktionen", label: "Funktionen" }, { slug: "fuer-wen", label: "Für wen" }] },
   { title: "Funktionen", links: navigation[1].children! },
   { title: "Integration", links: navigation[3].children! },
-  { title: "Unternehmen", links: [{ slug: "unternehmen/ueber-uns", label: "Über ApproLogic" }, { slug: "kontakt", label: "Kontakt" }, { slug: "unternehmen/dimetis-support", label: "Dimetis Support" }] },
+  { title: "Unternehmen", links: [{ slug: "unternehmen/ueber-uns", label: "Über ApproLogic" }, { slug: "kontakt", label: "Kontakt" }, { slug: "unternehmen/dimetis-support", label: "Dimetis Support" }], product: paridoc },
   { title: "Rechtliches", links: [{ slug: "impressum", label: "Impressum" }, { slug: "datenschutz", label: "Datenschutzerklärung" }] },
 ];
 
