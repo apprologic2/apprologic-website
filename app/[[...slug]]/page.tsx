@@ -9,7 +9,6 @@ import MailLink from "@/components/MailLink";
 import StructuredData from "@/components/StructuredData";
 import ParidocSection from "@/components/Paridoc";
 import { homeNotice, paridoc, site, support } from "@/content/site";
-import { siteTitle } from "../layout";
 
 type Props = { params: Promise<{ slug?: string[] }> };
 
@@ -35,9 +34,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // Vorschau beim Teilen (LinkedIn, Teams, WhatsApp …)
     openGraph: {
       type: "website", locale: "de_DE", siteName: `${site.product} | ${site.name}`, url,
-      title: page.slug === "index" ? siteTitle : title, description, images: [image],
+      title: page.slug === "index" ? site.homeTitle : title, description, images: [image],
     },
-    twitter: { card: "summary_large_image", title: page.slug === "index" ? siteTitle : title, description, images: [image.url] },
+    twitter: { card: "summary_large_image", title: page.slug === "index" ? site.homeTitle : title, description, images: [image.url] },
   };
 }
 
